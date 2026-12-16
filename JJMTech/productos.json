@@ -1,0 +1,148 @@
+{
+  "Productos": [
+    {
+      "IdProducto": 1,
+      "NombreProducto": "Camiseta",
+      "PrecioCompra": 8.0,
+      "PrecioVenta": 19.99,
+      "StockDisponible": 40,
+      "StockMinimo": 5,
+      "Categoria": "Ropa"
+    },
+    {
+      "IdProducto": 2,
+      "NombreProducto": "Camiseta de fútbol",
+      "PrecioCompra": 12.0,
+      "PrecioVenta": 29.99,
+      "StockDisponible": 25,
+      "StockMinimo": 5,
+      "Categoria": "Futbol"
+    },
+    {
+      "IdProducto": 3,
+      "NombreProducto": "Camiseta de baloncesto",
+      "PrecioCompra": 11.0,
+      "PrecioVenta": 27.99,
+      "StockDisponible": 20,
+      "StockMinimo": 5,
+      "Categoria": "Baloncesto"
+    },
+    {
+      "IdProducto": 4,
+      "NombreProducto": "Camiseta de entrenamiento",
+      "PrecioCompra": 9.0,
+      "PrecioVenta": 22.99,
+      "StockDisponible": 35,
+      "StockMinimo": 5,
+      "Categoria": "Entrenamiento"
+    },
+    {
+      "IdProducto": 5,
+      "NombreProducto": "Sudadera",
+      "PrecioCompra": 18.0,
+      "PrecioVenta": 39.99,
+      "StockDisponible": 18,
+      "StockMinimo": 5,
+      "Categoria": "Ropa"
+    },
+    {
+      "IdProducto": 6,
+      "NombreProducto": "Bufanda",
+      "PrecioCompra": 4.0,
+      "PrecioVenta": 9.99,
+      "StockDisponible": 50,
+      "StockMinimo": 5,
+      "Categoria": "Accesorios"
+    },
+    {
+      "IdProducto": 7,
+      "NombreProducto": "Gorra",
+      "PrecioCompra": 5.0,
+      "PrecioVenta": 12.99,
+      "StockDisponible": 30,
+      "StockMinimo": 5,
+      "Categoria": "Accesorios"
+    },
+    {
+      "IdProducto": 8,
+      "NombreProducto": "Balón",
+      "PrecioCompra": 15.0,
+      "PrecioVenta": 24.99,
+      "StockDisponible": 22,
+      "StockMinimo": 5,
+      "Categoria": "Material deportivo"
+    },
+    {
+      "IdProducto": 9,
+      "NombreProducto": "Botas",
+      "PrecioCompra": 35.0,
+      "PrecioVenta": 69.99,
+      "StockDisponible": 15,
+      "StockMinimo": 5,
+      "Categoria": "Calzado"
+    },
+    {
+      "IdProducto": 10,
+      "NombreProducto": "Espinilleras",
+      "PrecioCompra": 6.0,
+      "PrecioVenta": 14.99,
+      "StockDisponible": 45,
+      "StockMinimo": 5,
+      "Categoria": "Proteccion"
+    },
+    {
+      "IdProducto": 11,
+      "NombreProducto": "Mochila",
+      "PrecioCompra": 12.0,
+      "PrecioVenta": 29.99,
+      "StockDisponible": 20,
+      "StockMinimo": 5,
+      "Categoria": "Accesorios"
+    },
+    {
+      "IdProducto": 12,
+      "NombreProducto": "Taza",
+      "PrecioCompra": 2.0,
+      "PrecioVenta": 5.99,
+      "StockDisponible": 60,
+      "StockMinimo": 5,
+      "Categoria": "Regalos"
+    },
+    {
+      "IdProducto": 13,
+      "NombreProducto": "Toalla de baño",
+      "PrecioCompra": 5.0,
+      "PrecioVenta": 12.99,
+      "StockDisponible": 25,
+      "StockMinimo": 5,
+      "Categoria": "Accesorios"
+    },
+    {
+      "IdProducto": 14,
+      "NombreProducto": "Cojín",
+      "PrecioCompra": 8.0,
+      "PrecioVenta": 16.99,
+      "StockDisponible": 12,
+      "StockMinimo": 5,
+      "Categoria": "Regalos"
+    },
+    {
+      "IdProducto": 15,
+      "NombreProducto": "Pantalon deportivo",
+      "PrecioCompra": 12.0,
+      "PrecioVenta": 24.99,
+      "StockDisponible": 30,
+      "StockMinimo": 5,
+      "Categoria": "Ropa"
+    },
+    {
+      "IdProducto": 16,
+      "NombreProducto": "Pepe",
+      "PrecioCompra": 120.0,
+      "PrecioVenta": 20.0,
+      "StockDisponible": 10,
+      "StockMinimo": 5,
+      "Categoria": "Accesorios"
+    }
+  ]
+}
