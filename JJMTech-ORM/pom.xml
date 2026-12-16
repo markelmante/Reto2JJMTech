@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  =====================================================================
+   JJMTech - UD 4 - ORM - pom.xml: las librerias del proyecto
+   (mismo pom que el laboratorio de la biblioteca, adaptado al RETO)
+  =====================================================================
+   Este fichero le dice a Maven que librerias necesita el proyecto.
+   Eclipse las descarga de Maven Central la primera vez (hace falta
+   Internet) y las anade solas al Build Path: NO hay que copiar ningun
+   .jar ni anadir JUnit a mano.
+
+   Como usarlo en Eclipse:
+     File > Import > Maven > Existing Maven Projects > carpeta JJMTech-ORM
+     (si el proyecto sale con una X roja: clic derecho > Maven > Update Project)
+
+   Solo declaramos 4 dependencias. Maven descarga ademas las que necesita
+   cada una (dependencias transitivas). hibernate-core, por ejemplo, trae:
+     jakarta.persistence-api, jakarta.transaction-api, hibernate-models,
+     jboss-logging, byte-buddy, antlr4-runtime, jakarta.inject-api
+     y JAXB (jakarta.xml.bind-api, jaxb-runtime, jaxb-core, txw2,
+     istack-commons-runtime, jakarta.activation-api, angus-activation).
+   Para que sirve cada una: apuntes, L1.3. Las veras todas en
+   "Maven Dependencies" dentro del proyecto.
+
+   PLAN B (sin Maven): los mismos 17 .jar del laboratorio de la biblioteca
+   (biblioteca-orm/lib/LEEME_lib.txt) anadidos a mano al Build Path.
+  =====================================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>es.plaiaundi</groupId>
+    <artifactId>jjmtech-orm</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <!-- Java 17 o superior -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <hibernate.version>7.4.15.Final</hibernate.version>
+        <mysql.version>26.7.0</mysql.version>
+        <h2.version>2.3.232</h2.version>
+        <junit.version>5.11.4</junit.version>
+    </properties>
+
+    <dependencies>
+        <!-- 1. HIBERNATE: el motor ORM. Trae consigo la API de JPA
+                (jakarta.persistence) y el resto de sus librerias. -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
+
+        <!-- 2. CONECTOR DE MYSQL: el mismo de la UD 2.3. Hibernate lo usa
+                por debajo (JDBC) para hablar con MySQL. -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>${mysql.version}</version>
+            <exclusions>
+                <!-- protobuf solo hace falta para X DevAPI: no lo usamos -->
+                <exclusion>
+                    <groupId>com.google.protobuf</groupId>
+                    <artifactId>protobuf-java</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- 3. H2: base de datos en memoria. SOLO para los test
+                (unidad "jjmtech-test" de persistence.xml). -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 4. JUNIT 5: para ejecutar TiendaServiceTest. SOLO test.
+                (En Eclipse sin Maven se anade con Add Libraries > JUnit 5) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- Estructura del laboratorio (no la estandar de Maven) -->
+        <sourceDirectory>src</sourceDirectory>
+        <testSourceDirectory>test</testSourceDirectory>
+        <resources>
+            <!-- src/META-INF/persistence.xml -->
+            <resource>
+                <directory>src</directory>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <testResources>
+            <!-- test/datos-test.sql -->
+            <testResource>
+                <directory>test</directory>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                </excludes>
+            </testResource>
+        </testResources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <!-- version reciente: necesaria para ejecutar JUnit 5 -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

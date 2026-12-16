@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  JJMTech - Configuracion de JPA.
+  Una "unidad de persistencia" = una base de datos. El programa la abre por su nombre:
+      Persistence.createEntityManagerFactory("jjmtech")       -> MySQL (programa)
+      Persistence.createEntityManagerFactory("jjmtech-test")  -> H2 en memoria (test)
+
+  CREDENCIALES: aqui NO se guarda la contrasena real (el repositorio es publico).
+  JPAUtil las lee de las variables de entorno DB_USER y DB_PASSWORD
+  (en Eclipse: Run > Run Configurations > pestana Environment).
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="jjmtech" transaction-type="RESOURCE_LOCAL">
+
+        <!-- Implementacion de JPA que usamos -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Clases entidad (las que se guardan en la BD) -->
+        <class>jjmtech.orm.modelo.Categoria</class>
+        <class>jjmtech.orm.modelo.Producto</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Conexion: la misma BD jjmtech del laboratorio JDBC (UD3) -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/jjmtech?sslMode=DISABLED&amp;allowPublicKeyRetrieval=true"/>
+            <!-- Valores por defecto: JPAUtil los sustituye por DB_USER / DB_PASSWORD -->
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="2dam3"/>
+
+            <!-- La BD YA EXISTE: Hibernate solo COMPRUEBA que el mapeo coincide.
+                 NUNCA uses create o create-drop aqui: borraria los productos. -->
+            <property name="hibernate.hbm2ddl.auto" value="validate"/>
+
+            <!-- Muestra en la consola el SQL que genera Hibernate (evidencias) -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- ============================================================
+         Unidad SOLO PARA LOS TEST: H2 en memoria, no toca tu MySQL.
+         En cada test se crean las tablas a partir de las entidades
+         y se cargan los datos de test/datos-test.sql
+         ============================================================ -->
+    <persistence-unit name="jjmtech-test" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>jjmtech.orm.modelo.Categoria</class>
+        <class>jjmtech.orm.modelo.Producto</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:jjmtech;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+            <property name="jakarta.persistence.sql-load-script-source" value="datos-test.sql"/>
+            <!-- El script tiene acentos: leerlo en UTF-8 tambien en Windows -->
+            <property name="hibernate.hbm2ddl.charset_name" value="UTF-8"/>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>
